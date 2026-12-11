@@ -46,6 +46,16 @@ function App() {
     )
   })
 
+   let displayedCount = filteredStudents.length
+
+  useEffect(() => {
+    if (isLoading) {
+      document.title = "Dashboard — Loading..."
+    } else {
+      document.title = `Dashboard — ${displayedCount} ${displayedCount === 1 ? "Student" : "Students"}`
+    }
+  }, [displayedCount, isLoading])
+
   const totalStudents = students.length
 
   const averageGpa =
