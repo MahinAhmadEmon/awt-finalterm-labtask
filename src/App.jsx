@@ -6,10 +6,17 @@ import StudentCard from './components/StudentCard'
 import StatBadge from './components/StatBadge'
 import LoadingSpinner from './components/LoadingSpinner'
 import SearchBar from "./components/SearchBar"
+import SortControls from "./components/SortControls"   
 
 const navLinks = [
   { label: 'Overview', href: '#overview' },
   { label: 'Students', href: '#students' },
+]
+
+const sortOptions = [
+  { value: "default", label: "Default" },
+  { value: "name", label: "Name (A–Z)" },
+  { value: "gpa", label: "GPA (High → Low)" },
 ]
 
 function App() {
@@ -17,7 +24,8 @@ function App() {
   const [students, setStudents] = useState([])
   const [isLoading, setIsLoading] = useState(true)
   let [searchQuery, setSearchQuery] = useState("")
-  let [favoriteIds, setFavoriteIds] = useState([])   
+  let [favoriteIds, setFavoriteIds] = useState([])
+  let [sortBy, setSortBy] = useState("default")   
 
 
   useEffect(() => {
@@ -46,7 +54,8 @@ function App() {
     )
   })
 
-   let displayedCount = filteredStudents.length
+
+  let displayedCount = filteredStudents.length
 
   useEffect(() => {
     if (isLoading) {
@@ -55,6 +64,15 @@ function App() {
       document.title = `Dashboard — ${displayedCount} ${displayedCount === 1 ? "Student" : "Students"}`
     }
   }, [displayedCount, isLoading])
+
+
+  let sortedStudents = [...filteredStudents]
+
+  if (sortBy === "name") {
+    sortedStudents.sort((a, b) => a.name.localeCompare(b.name))
+  } else if (sortBy === "gpa") {
+    sortedStudents.sort((a, b) => b.gpa - a.gpa)
+  }
 
   const totalStudents = students.length
 
@@ -87,18 +105,27 @@ function App() {
             <StatBadge label="Highest GPA" value={highestGpa} />
           </section>
 
-          <SearchBar
-            query={searchQuery}
-            onQueryChange={setSearchQuery}
-            placeholder="Search by name or major..."
-          ></SearchBar>
+          
+          <div className="toolbar">
+            <SearchBar
+              query={searchQuery}
+              onQueryChange={setSearchQuery}
+              placeholder="Search by name or major..."
+            ></SearchBar>
+
+            <SortControls
+              options={sortOptions}
+              activeSort={sortBy}
+              onSortChange={setSortBy}
+            ></SortControls>
+          </div>
 
           {filteredStudents.length === 0 && (
             <p className="emptyMessage">No students match "{searchQuery}"</p>
           )}
 
           <section id="students" className="student-grid">
-            {filteredStudents.map((student) => (
+            {sortedStudents.map((student) => (
               <StudentCard
                 key={student.id}
                 name={student.name}
