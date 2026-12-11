@@ -1,11 +1,13 @@
 import PropTypes from 'prop-types'
 
-function DashboardHeader({ title, tagline, navLinks }) {
+function DashboardHeader({ title, tagline, navLinks, favoriteCount }) {
   return (
     <header className="dashboard-header">
       <div className="header-brand">
         <h1 className="header-title">{title}</h1>
         <p className="header-tagline">{tagline}</p>
+
+        <span className="favoriteCount">♥ Favorites: {favoriteCount}</span>
       </div>
 
       <nav className="header-nav">
@@ -30,6 +32,7 @@ DashboardHeader.propTypes = {
       href: PropTypes.string.isRequired,
     })
   ).isRequired,
+  favoriteCount: PropTypes.number.isRequired,   
 }
 
 export default DashboardHeader
