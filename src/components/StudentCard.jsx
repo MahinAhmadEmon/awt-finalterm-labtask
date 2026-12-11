@@ -1,3 +1,4 @@
+import PropTypes from 'prop-types'
 import CourseTag from './CourseTag'
 import StatBadge from './StatBadge'
 import { getCourseColor } from '../data/courseColors'
@@ -32,6 +33,15 @@ function StudentCard({ name, id, avatar, gpa, major, courses }) {
       </div>
     </div>
   )
+}
+
+StudentCard.propTypes = {
+  name: PropTypes.string.isRequired,
+  id: PropTypes.number.isRequired,
+  avatar: PropTypes.string.isRequired,
+  gpa: PropTypes.number.isRequired,
+  major: PropTypes.string.isRequired,
+  courses: PropTypes.arrayOf(PropTypes.string).isRequired,
 }
 
 export default StudentCard

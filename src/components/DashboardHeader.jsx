@@ -1,3 +1,5 @@
+import PropTypes from 'prop-types'
+
 function DashboardHeader({ title, tagline, navLinks }) {
   return (
     <header className="dashboard-header">
@@ -17,6 +19,17 @@ function DashboardHeader({ title, tagline, navLinks }) {
       </nav>
     </header>
   )
+}
+
+DashboardHeader.propTypes = {
+  title: PropTypes.string.isRequired,
+  tagline: PropTypes.string.isRequired,
+  navLinks: PropTypes.arrayOf(
+    PropTypes.shape({
+      label: PropTypes.string.isRequired,
+      href: PropTypes.string.isRequired,
+    })
+  ).isRequired,
 }
 
 export default DashboardHeader
