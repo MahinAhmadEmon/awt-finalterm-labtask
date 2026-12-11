@@ -1,8 +1,10 @@
+import { useState, useEffect } from 'react'
 import './App.css'
-import students from './data/students'
+import studentData from './data/students'
 import DashboardHeader from './components/DashboardHeader'
 import StudentCard from './components/StudentCard'
 import StatBadge from './components/StatBadge'
+import LoadingSpinner from './components/LoadingSpinner'
 
 const navLinks = [
   { label: 'Overview', href: '#overview' },
@@ -10,6 +12,18 @@ const navLinks = [
 ]
 
 function App() {
+  const [students, setStudents] = useState([])
+  const [isLoading, setIsLoading] = useState(true)
+
+  useEffect(() => {
+    const timerId = setTimeout(() => {
+      setStudents(studentData)
+      setIsLoading(false)
+    }, 1500)
+
+    return () => clearTimeout(timerId)
+  }, [])
+
   const totalStudents = students.length
 
   const averageGpa =
@@ -30,25 +44,31 @@ function App() {
         navLinks={navLinks}
       />
 
-      <section id="overview" className="summary-bar">
-        <StatBadge label="Total Students" value={totalStudents} />
-        <StatBadge label="Average GPA" value={averageGpa} />
-        <StatBadge label="Highest GPA" value={highestGpa} />
-      </section>
+      {isLoading ? (
+        <LoadingSpinner message="Loading students..." />
+      ) : (
+        <>
+          <section id="overview" className="summary-bar">
+            <StatBadge label="Total Students" value={totalStudents} />
+            <StatBadge label="Average GPA" value={averageGpa} />
+            <StatBadge label="Highest GPA" value={highestGpa} />
+          </section>
 
-      <section id="students" className="student-grid">
-        {students.map((student) => (
-          <StudentCard
-            key={student.id}
-            name={student.name}
-            id={student.id}
-            avatar={student.avatar}
-            gpa={student.gpa}
-            major={student.major}
-            courses={student.courses}
-          />
-        ))}
-      </section>
+          <section id="students" className="student-grid">
+            {students.map((student) => (
+              <StudentCard
+                key={student.id}
+                name={student.name}
+                id={student.id}
+                avatar={student.avatar}
+                gpa={student.gpa}
+                major={student.major}
+                courses={student.courses}
+              />
+            ))}
+          </section>
+        </>
+      )}
     </div>
   )
 }
