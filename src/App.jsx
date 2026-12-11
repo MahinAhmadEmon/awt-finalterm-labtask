@@ -5,6 +5,7 @@ import DashboardHeader from './components/DashboardHeader'
 import StudentCard from './components/StudentCard'
 import StatBadge from './components/StatBadge'
 import LoadingSpinner from './components/LoadingSpinner'
+import SearchBar from "./components/SearchBar"   // NEW (Task 2)
 
 const navLinks = [
   { label: 'Overview', href: '#overview' },
@@ -12,8 +13,11 @@ const navLinks = [
 ]
 
 function App() {
+
   const [students, setStudents] = useState([])
   const [isLoading, setIsLoading] = useState(true)
+  let [searchQuery, setSearchQuery] = useState("")   // NEW (Task 2)
+
 
   useEffect(() => {
     const timerId = setTimeout(() => {
@@ -21,8 +25,20 @@ function App() {
       setIsLoading(false)
     }, 1500)
 
+
     return () => clearTimeout(timerId)
   }, [])
+
+
+  let normalizedQuery = searchQuery.trim().toLowerCase()
+
+  let filteredStudents = students.filter((s) => {
+    return (
+      s.name.toLowerCase().includes(normalizedQuery) ||
+      s.major.toLowerCase().includes(normalizedQuery)
+    )
+  })
+
 
   const totalStudents = students.length
 
@@ -54,8 +70,20 @@ function App() {
             <StatBadge label="Highest GPA" value={highestGpa} />
           </section>
 
+          {/* NEW (Task 2): search bar */}
+          <SearchBar
+            query={searchQuery}
+            onQueryChange={setSearchQuery}
+            placeholder="Search by name or major..."
+          ></SearchBar>
+
+          {/* NEW (Task 2): message when nothing matches */}
+          {filteredStudents.length === 0 && (
+            <p className="emptyMessage">No students match "{searchQuery}"</p>
+          )}
+
           <section id="students" className="student-grid">
-            {students.map((student) => (
+            {filteredStudents.map((student) => (
               <StudentCard
                 key={student.id}
                 name={student.name}
