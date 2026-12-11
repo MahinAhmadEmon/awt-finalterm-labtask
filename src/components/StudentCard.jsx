@@ -1,4 +1,5 @@
 import CourseTag from './CourseTag'
+import StatBadge from './StatBadge'
 import { getCourseColor } from '../data/courseColors'
 
 function StudentCard({ name, id, avatar, gpa, major, courses }) {
@@ -14,7 +15,11 @@ function StudentCard({ name, id, avatar, gpa, major, courses }) {
       <h3 className="student-name">{name}</h3>
       <p className="student-id">ID: {id}</p>
       <p className="student-major">{major}</p>
-      <p className="student-gpa">GPA: {gpa.toFixed(2)}</p>
+
+      <div className="stat-row">
+        <StatBadge label="GPA" value={gpa.toFixed(2)} />
+        <StatBadge label="Courses" value={courses.length} />
+      </div>
 
       <div className="course-list">
         {courses.map((course) => (
