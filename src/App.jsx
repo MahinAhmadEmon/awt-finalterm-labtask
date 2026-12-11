@@ -1,7 +1,13 @@
 import './App.css'
 import students from './data/students'
+import DashboardHeader from './components/DashboardHeader'
 import StudentCard from './components/StudentCard'
 import StatBadge from './components/StatBadge'
+
+const navLinks = [
+  { label: 'Overview', href: '#overview' },
+  { label: 'Students', href: '#students' },
+]
 
 function App() {
   const totalStudents = students.length
@@ -18,15 +24,19 @@ function App() {
 
   return (
     <div className="app">
-      <h1>Student Dashboard</h1>
+      <DashboardHeader
+        title="Student Dashboard"
+        tagline="Track students, courses and academic performance at a glance"
+        navLinks={navLinks}
+      />
 
-      <section className="summary-bar">
+      <section id="overview" className="summary-bar">
         <StatBadge label="Total Students" value={totalStudents} />
         <StatBadge label="Average GPA" value={averageGpa} />
         <StatBadge label="Highest GPA" value={highestGpa} />
       </section>
 
-      <div className="student-grid">
+      <section id="students" className="student-grid">
         {students.map((student) => (
           <StudentCard
             key={student.id}
@@ -38,7 +48,7 @@ function App() {
             courses={student.courses}
           />
         ))}
-      </div>
+      </section>
     </div>
   )
 }

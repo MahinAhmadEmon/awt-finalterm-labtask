@@ -1,0 +1,22 @@
+function DashboardHeader({ title, tagline, navLinks }) {
+  return (
+    <header className="dashboard-header">
+      <div className="header-brand">
+        <h1 className="header-title">{title}</h1>
+        <p className="header-tagline">{tagline}</p>
+      </div>
+
+      <nav className="header-nav">
+        <ul>
+          {navLinks.map((link) => (
+            <li key={link.label}>
+              <a href={link.href}>{link.label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </header>
+  )
+}
+
+export default DashboardHeader
