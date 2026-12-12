@@ -1,7 +1,11 @@
+import { useContext } from "react"
 import PropTypes from "prop-types"
+import StudentContext from "../context/StudentContext"
 
+export default function SearchBar({ placeholder = "Search..." }) {
 
-export default function SearchBar({ query, onQueryChange, placeholder = "Search..." }) {
+    let { searchQuery, setSearchQuery } = useContext(StudentContext)
+
     return (
         <div className="searchBar">
             <label htmlFor="studentSearch">Search:</label>
@@ -9,10 +13,10 @@ export default function SearchBar({ query, onQueryChange, placeholder = "Search.
                 id="studentSearch"
                 type="text"
                 className="searchInput"
-                value={query}
+                value={searchQuery}
                 placeholder={placeholder}
                 onChange={(e) => {
-                    onQueryChange(e.target.value)
+                    setSearchQuery(e.target.value)
                 }}
             ></input>
         </div>
@@ -20,7 +24,5 @@ export default function SearchBar({ query, onQueryChange, placeholder = "Search.
 }
 
 SearchBar.propTypes = {
-    query: PropTypes.string.isRequired,
-    onQueryChange: PropTypes.func.isRequired,
     placeholder: PropTypes.string,
 }

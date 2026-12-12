@@ -1,25 +1,21 @@
 import PropTypes from 'prop-types'
-import { useState } from "react"   
+import { useContext } from "react"                      
+import StudentContext from "../context/StudentContext"   
 import CourseTag from './CourseTag'
 import StatBadge from './StatBadge'
 import { getCourseColor } from '../data/courseColors'
 
-function StudentCard({ name, id, avatar, gpa, major, courses, isFavorite, onToggleFavorite }) {
-
-  let [favorite, setFavorite] = useState(isFavorite)
-
-  function toggleFavorite() {
-    let newValue = !favorite
-    setFavorite(newValue)            
-    onToggleFavorite(id, newValue)   
-  }
+function StudentCard({ name, id, avatar, gpa, major, courses }) {
+  let { favoriteIds, toggleFavorite } = useContext(StudentContext)
+  let favorite = favoriteIds.includes(id)
 
   return (
     <div className="student-card">
-      
       <button
         className={favorite ? "favoriteButton isFavorite" : "favoriteButton"}
-        onClick={toggleFavorite}
+        onClick={() => {
+          toggleFavorite(id)
+        }}
         aria-pressed={favorite}
         aria-label={favorite ? `Remove ${name} from favorites` : `Add ${name} to favorites`}
       >
@@ -62,8 +58,6 @@ StudentCard.propTypes = {
   gpa: PropTypes.number.isRequired,
   major: PropTypes.string.isRequired,
   courses: PropTypes.arrayOf(PropTypes.string).isRequired,
-  isFavorite: PropTypes.bool.isRequired,           
-  onToggleFavorite: PropTypes.func.isRequired,     
 }
 
 export default StudentCard

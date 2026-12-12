@@ -1,6 +1,12 @@
+import { useContext } from "react"
 import PropTypes from "prop-types"
+import StudentContext from "../context/StudentContext"
 
-export default function SortControls({ options, activeSort, onSortChange }) {
+
+export default function SortControls({ options }) {
+
+    let { sortBy, setSortBy } = useContext(StudentContext)
+
     return (
         <div className="sortControls">
             <span className="sortLabel">Sort by:</span>
@@ -10,10 +16,10 @@ export default function SortControls({ options, activeSort, onSortChange }) {
                     <button
                         key={option.value}
                         type="button"
-                        className={activeSort === option.value ? "sortButton active" : "sortButton"}
-                        aria-pressed={activeSort === option.value}
+                        className={sortBy === option.value ? "sortButton active" : "sortButton"}
+                        aria-pressed={sortBy === option.value}
                         onClick={() => {
-                            onSortChange(option.value)
+                            setSortBy(option.value)
                         }}
                     >
                         {option.label}
@@ -31,6 +37,4 @@ SortControls.propTypes = {
             label: PropTypes.string.isRequired,
         })
     ).isRequired,
-    activeSort: PropTypes.string.isRequired,
-    onSortChange: PropTypes.func.isRequired,
 }

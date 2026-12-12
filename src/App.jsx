@@ -1,12 +1,12 @@
-import { useState, useEffect } from 'react'
+import { useEffect, useContext } from 'react'
 import './App.css'
-import studentData from './data/students'
+import StudentContext from "./context/StudentContext"   
 import DashboardHeader from './components/DashboardHeader'
 import StudentCard from './components/StudentCard'
 import StatBadge from './components/StatBadge'
 import LoadingSpinner from './components/LoadingSpinner'
 import SearchBar from "./components/SearchBar"
-import SortControls from "./components/SortControls"   
+import SortControls from "./components/SortControls"
 
 const navLinks = [
   { label: 'Overview', href: '#overview' },
@@ -21,39 +21,14 @@ const sortOptions = [
 
 function App() {
 
-  const [students, setStudents] = useState([])
-  const [isLoading, setIsLoading] = useState(true)
-  let [searchQuery, setSearchQuery] = useState("")
-  let [favoriteIds, setFavoriteIds] = useState([])
-  let [sortBy, setSortBy] = useState("default")   
-
-
-  useEffect(() => {
-    const timerId = setTimeout(() => {
-      setStudents(studentData)
-      setIsLoading(false)
-    }, 1500)
-
-    return () => clearTimeout(timerId)
-  }, [])
-
-  function handleToggleFavorite(studentId, isNowFavorite) {
-    if (isNowFavorite) {
-      setFavoriteIds((prev) => [...prev, studentId])
-    } else {
-      setFavoriteIds((prev) => prev.filter((favId) => favId !== studentId))
-    }
-  }
-
-  let normalizedQuery = searchQuery.trim().toLowerCase()
-
-  let filteredStudents = students.filter((s) => {
-    return (
-      s.name.toLowerCase().includes(normalizedQuery) ||
-      s.major.toLowerCase().includes(normalizedQuery)
-    )
-  })
-
+  let {
+    students,
+    isLoading,
+    searchQuery,
+    favoriteIds,
+    filteredStudents,
+    sortedStudents,
+  } = useContext(StudentContext)
 
   let displayedCount = filteredStudents.length
 
@@ -65,14 +40,6 @@ function App() {
     }
   }, [displayedCount, isLoading])
 
-
-  let sortedStudents = [...filteredStudents]
-
-  if (sortBy === "name") {
-    sortedStudents.sort((a, b) => a.name.localeCompare(b.name))
-  } else if (sortBy === "gpa") {
-    sortedStudents.sort((a, b) => b.gpa - a.gpa)
-  }
 
   const totalStudents = students.length
 
@@ -105,19 +72,9 @@ function App() {
             <StatBadge label="Highest GPA" value={highestGpa} />
           </section>
 
-          
           <div className="toolbar">
-            <SearchBar
-              query={searchQuery}
-              onQueryChange={setSearchQuery}
-              placeholder="Search by name or major..."
-            ></SearchBar>
-
-            <SortControls
-              options={sortOptions}
-              activeSort={sortBy}
-              onSortChange={setSortBy}
-            ></SortControls>
+            <SearchBar placeholder="Search by name or major..."></SearchBar>
+            <SortControls options={sortOptions}></SortControls>
           </div>
 
           {filteredStudents.length === 0 && (
@@ -134,8 +91,6 @@ function App() {
                 gpa={student.gpa}
                 major={student.major}
                 courses={student.courses}
-                isFavorite={favoriteIds.includes(student.id)}
-                onToggleFavorite={handleToggleFavorite}
               ></StudentCard>
             ))}
           </section>
