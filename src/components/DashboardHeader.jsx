@@ -1,6 +1,10 @@
 import PropTypes from 'prop-types'
+import { useContext } from "react"                  
+import ThemeContext from "../context/ThemeContext"   
 
 function DashboardHeader({ title, tagline, navLinks, favoriteCount }) {
+  let { theme, toggleTheme } = useContext(ThemeContext)
+
   return (
     <header className="dashboard-header">
       <div className="header-brand">
@@ -10,15 +14,25 @@ function DashboardHeader({ title, tagline, navLinks, favoriteCount }) {
         <span className="favoriteCount">♥ Favorites: {favoriteCount}</span>
       </div>
 
-      <nav className="header-nav">
-        <ul>
-          {navLinks.map((link) => (
-            <li key={link.label}>
-              <a href={link.href}>{link.label}</a>
-            </li>
-          ))}
-        </ul>
-      </nav>
+      <div className="headerActions">
+        <nav className="header-nav">
+          <ul>
+            {navLinks.map((link) => (
+              <li key={link.label}>
+                <a href={link.href}>{link.label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <button
+          type="button"
+          className="themeToggle"
+          onClick={toggleTheme}
+          aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
+        >
+          {theme === "light" ? " Dark" : " Light"}
+        </button>
+      </div>
     </header>
   )
 }
@@ -32,7 +46,7 @@ DashboardHeader.propTypes = {
       href: PropTypes.string.isRequired,
     })
   ).isRequired,
-  favoriteCount: PropTypes.number.isRequired,   
+  favoriteCount: PropTypes.number.isRequired,
 }
 
 export default DashboardHeader
