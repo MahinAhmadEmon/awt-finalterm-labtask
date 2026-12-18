@@ -6,8 +6,9 @@ import StatBadge from './StatBadge'
 import { getCourseColor } from '../data/courseColors'
 
 function StudentCard({ name, id, avatar, gpa, major, courses }) {
-  let { favoriteIds, toggleFavorite } = useContext(StudentContext)
+    let { favoriteIds, toggleFavorite, removeStudent } = useContext(StudentContext)
   let favorite = favoriteIds.includes(id)
+  
 
   return (
     <div className="student-card">
@@ -47,6 +48,15 @@ function StudentCard({ name, id, avatar, gpa, major, courses }) {
           />
         ))}
       </div>
+      <button
+        type="button"
+        className="removeButton"
+        onClick={() => {
+          removeStudent(id)
+        }}
+      >
+        Remove Student
+      </button>
     </div>
   )
 }

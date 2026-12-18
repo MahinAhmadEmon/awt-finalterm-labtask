@@ -518,3 +518,22 @@ body {
   border: 1px solid #86efac;
   border-radius: var(--radius-sm);
 }
+
+
+/* ===== Lab 03 Task 5: Remove Button ===== */
+.removeButton {
+  margin-top: var(--space-md);
+  padding: var(--space-xs) var(--space-md);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: #dc2626;
+  background-color: transparent;
+  border: 1px solid #dc2626;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.removeButton:hover {
+  color: #ffffff;
+  background-color: #dc2626;
+}

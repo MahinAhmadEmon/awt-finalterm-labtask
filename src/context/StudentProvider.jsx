@@ -14,12 +14,27 @@ export default function StudentProvider({ children }) {
 
     useEffect(() => {
         let timerId = setTimeout(() => {
-            setStudents(studentData)
+                        let savedStudents = localStorage.getItem("students")
+
+            if (savedStudents) {
+                setStudents(JSON.parse(savedStudents))
+            } else {
+                setStudents(studentData)
+            }
+
             setIsLoading(false)
         }, 1500)
 
         return () => clearTimeout(timerId)
     }, [])
+
+        useEffect(() => {
+        if (isLoading) {
+            return
+        }
+
+        localStorage.setItem("students", JSON.stringify(students))
+    }, [students, isLoading])
 
     function toggleFavorite(studentId) {
         setFavoriteIds((prev) =>
@@ -31,6 +46,11 @@ export default function StudentProvider({ children }) {
 
     function addStudent(newStudent) {
         setStudents((prev) => [...prev, newStudent])
+    }
+
+    function removeStudent(studentId) {
+        setStudents((prev) => prev.filter((s) => s.id !== studentId))
+        setFavoriteIds((prev) => prev.filter((favId) => favId !== studentId))
     }
 
     let normalizedQuery = searchQuery.trim().toLowerCase()
@@ -64,6 +84,8 @@ export default function StudentProvider({ children }) {
         toggleFavorite,
         addStudent,
         filteredStudents,
+        addStudent,
+        removeStudent,
     }
 
     return (
