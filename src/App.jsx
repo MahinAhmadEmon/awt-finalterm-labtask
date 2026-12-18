@@ -7,6 +7,7 @@ import StatBadge from './components/StatBadge'
 import LoadingSpinner from './components/LoadingSpinner'
 import SearchBar from "./components/SearchBar"
 import SortControls from "./components/SortControls"
+import AddStudentForm from "./components/AddStudentForm"
 
 const navLinks = [
   { label: 'Overview', href: '#overview' },
@@ -71,6 +72,8 @@ function App() {
             <StatBadge label="Average GPA" value={averageGpa} />
             <StatBadge label="Highest GPA" value={highestGpa} />
           </section>
+
+          <AddStudentForm></AddStudentForm>
 
           <div className="toolbar">
             <SearchBar placeholder="Search by name or major..."></SearchBar>
