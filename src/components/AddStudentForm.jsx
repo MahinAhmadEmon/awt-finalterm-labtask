@@ -1,5 +1,5 @@
-import { useContext, useState } from "react"
 import StudentContext from "../context/StudentContext"
+import { useContext, useEffect, useState } from "react"
 
 
 const emptyForm = {
@@ -12,10 +12,23 @@ const emptyForm = {
 
 export default function AddStudentForm() {
 
-    let { students } = useContext(StudentContext)
+    let { students, addStudent } = useContext(StudentContext)
 
-    let [formData, setFormData] = useState(emptyForm)
-    let [errors, setErrors] = useState({})
+     let [formData, setFormData] = useState(emptyForm)
+     let [errors, setErrors] = useState({})
+     let [successMessage, setSuccessMessage] = useState("")
+
+    useEffect(() => {
+        if (successMessage === "") {
+            return
+        }
+
+       let timerId = setTimeout(() => {
+            setSuccessMessage("")
+        }, 3000)
+
+      return () => clearTimeout(timerId)
+    }, [successMessage])
 
     function handleChange(e) {
         let { name, value } = e.target
@@ -71,12 +84,21 @@ export default function AddStudentForm() {
                 .map((c) => c.trim())
                 .filter((c) => c !== ""),
         }
-        console.log("Valid student:", newStudent)
+                addStudent(newStudent)
+
+        setFormData(emptyForm)
+        setErrors({})
+
+        setSuccessMessage(`${newStudent.name} was added successfully!`)
     }
 
     return (
         <section id="addStudent" className="addStudentForm">
             <h2>Add New Student</h2>
+
+                        {successMessage && (
+                <p className="successNotification" role="status">{successMessage}</p>
+            )}
 
             <form onSubmit={handleSubmit} noValidate>
 

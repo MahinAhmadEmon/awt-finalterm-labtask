@@ -29,6 +29,10 @@ export default function StudentProvider({ children }) {
         )
     }
 
+    function addStudent(newStudent) {
+        setStudents((prev) => [...prev, newStudent])
+    }
+
     let normalizedQuery = searchQuery.trim().toLowerCase()
 
     let filteredStudents = students.filter((s) => {
@@ -57,6 +61,9 @@ export default function StudentProvider({ children }) {
         toggleFavorite,
         filteredStudents,
         sortedStudents,
+        toggleFavorite,
+        addStudent,
+        filteredStudents,
     }
 
     return (
