@@ -32,6 +32,33 @@ export default function Products() {
         loadProducts();
     }, [keyword]);
 
+    async function toggleActive(id: number) {
+        try {
+            const response = await axios.patch(`http://localhost:4000/products/${id}/toggle`);
+            setProducts(products.map((product) => product.id === id ? response.data.data : product));
+        }
+        catch (error) {
+            if (axios.isAxiosError(error)) {
+                setError(error.response?.data?.message || "Could not update product");
+            }
+        }
+    }
+
+    async function deleteProduct(id: number) {
+        if (!confirm("Delete this product?")) {
+            return;
+        }
+        try {
+            await axios.delete(`http://localhost:4000/products/${id}`);
+            setProducts(products.filter((product) => product.id !== id));
+        }
+        catch (error) {
+            if (axios.isAxiosError(error)) {
+                setError(error.response?.data?.message || "Could not delete product");
+            }
+        }
+    }
+
     const categories = [...new Set(products.map((product) => product.category))];
 
     return (
@@ -55,7 +82,12 @@ export default function Products() {
             {!loading && !error && products.length === 0 && <p>No products yet</p>}
             <div className="grid grid-cols-3 gap-4">
                 {products.map((product) => (
-                    <ProductCard key={product.id} product={product}></ProductCard>
+                    <div key={product.id}>
+                        <ProductCard product={product}></ProductCard>
+                        <button onClick={() => toggleActive(product.id)}>Toggle Active</button>
+                        <br></br>
+                        <button onClick={() => deleteProduct(product.id)}>Delete</button>
+                    </div>
                 ))}
             </div>
         </>

@@ -5,11 +5,13 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { Product } from "@/types/product";
+import PriceStockForm from "@/custom_components/PriceStockForm";
 
 export default function ProductDetails() {
     const { id } = useParams();
     const [product, setProduct] = useState<Product | null>(null);
     const [error, setError] = useState<string>("");
+    const [reload, setReload] = useState<number>(0);
 
     useEffect(() => {
         async function loadProduct() {
@@ -24,7 +26,19 @@ export default function ProductDetails() {
             }
         }
         loadProduct();
-    }, [id]);
+    }, [id, reload]);
+
+    async function toggleActive() {
+        try {
+            const response = await axios.patch(`http://localhost:4000/products/${id}/toggle`);
+            setProduct(response.data.data);
+        }
+        catch (error) {
+            if (axios.isAxiosError(error)) {
+                setError(error.response?.data?.message || "Could not update product");
+            }
+        }
+    }
 
     if (error) {
         return <p>{error}</p>
@@ -45,6 +59,9 @@ export default function ProductDetails() {
             <p>Status: {product.isActive ? "Active" : "Inactive"}</p>
             <p>Created: {product.createdAt}</p>
             <p>Updated: {product.updatedAt}</p>
+            <button onClick={toggleActive}>Toggle Active</button>
+            <PriceStockForm product={product} onUpdated={() => setReload(reload + 1)}></PriceStockForm>
+            <Link href={`/products/${product.id}/edit`}>Edit</Link>
             <Link href="/products">Back to products</Link>
         </>
     )
