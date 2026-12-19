@@ -1,20 +1,37 @@
+"use client";
 
-
-
+import axios from "axios";
 import Link from "next/link";
-import { notFound } from "next/navigation";
-import { products } from "@/data/products";
+import { useParams } from "next/navigation";
+import { useEffect, useState } from "react";
+import type { Product } from "@/types/product";
 
-export default async function ProductDetails({ params }: {
-    params: Promise<{
-        id: string,
-    }>
-}) {
-    const { id } = await params
-    const product = products.find((product) => product.id === Number(id));
+export default function ProductDetails() {
+    const { id } = useParams();
+    const [product, setProduct] = useState<Product | null>(null);
+    const [error, setError] = useState<string>("");
+
+    useEffect(() => {
+        async function loadProduct() {
+            try {
+                const response = await axios.get(`http://localhost:4000/products/${id}`);
+                setProduct(response.data.data);
+            }
+            catch (error) {
+                if (axios.isAxiosError(error)) {
+                    setError(error.response?.data?.message || "Could not load product");
+                }
+            }
+        }
+        loadProduct();
+    }, [id]);
+
+    if (error) {
+        return <p>{error}</p>
+    }
 
     if (!product) {
-        notFound();
+        return <p>Loading...</p>
     }
 
     return (
