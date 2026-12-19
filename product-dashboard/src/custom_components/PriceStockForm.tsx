@@ -3,6 +3,8 @@
 import axios from "axios";
 import { useState } from "react";
 import type { Product } from "@/types/product";
+import Button from "@/custom_components/Button";
+import ErrorBox from "@/custom_components/ErrorBox";
 
 export default function PriceStockForm({ product, onUpdated }: {
     product: Product;
@@ -29,16 +31,19 @@ export default function PriceStockForm({ product, onUpdated }: {
         }
     }
 
+    function inputStyle(field: string) {
+        const isInvalid = errors.some((error) => error.startsWith(field));
+        return `mb-4 block w-full rounded border p-2 focus:outline-none focus:ring-2 focus:ring-brand dark:bg-gray-800 ${isInvalid ? "border-red-500" : "border-gray-400"}`;
+    }
+
     return (
-        <div>
-            <label>Price</label>
-            <input className="border" type="text" value={price} onChange={(e) => setPrice(e.target.value)}></input>
-            <label>Stock</label>
-            <input className="border" type="text" value={stock} onChange={(e) => setStock(e.target.value)}></input>
-            <button onClick={updateProduct}>Update</button>
-            {errors.map((error) => (
-                <p key={error}>{error}</p>
-            ))}
+        <div className="my-4 max-w-md">
+            <ErrorBox errors={errors}></ErrorBox>
+            <label htmlFor="price">Price</label>
+            <input id="price" className={inputStyle("price")} type="text" value={price} onChange={(e) => setPrice(e.target.value)}></input>
+            <label htmlFor="stock">Stock</label>
+            <input id="stock" className={inputStyle("stock")} type="text" value={stock} onChange={(e) => setStock(e.target.value)}></input>
+            <Button color="primary" onClick={updateProduct}>Update</Button>
         </div>
     )
 }

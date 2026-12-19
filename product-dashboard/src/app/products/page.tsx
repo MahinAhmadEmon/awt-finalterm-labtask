@@ -4,7 +4,10 @@ import axios from "axios";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { Product } from "@/types/product";
+import Button from "@/custom_components/Button";
+import ErrorBox from "@/custom_components/ErrorBox";
 import ProductCard from "@/custom_components/ProductCard";
+import Skeleton from "@/custom_components/Skeleton";
 
 export default function Products() {
     const [products, setProducts] = useState<Product[]>([]);
@@ -63,30 +66,32 @@ export default function Products() {
 
     return (
         <>
-            <h1>Products</h1>
-            <Link href="/products/new">Add Product</Link>
+            <h1 className="mb-4 text-3xl font-bold">Products</h1>
+            <Link className="text-brand hover:underline dark:text-blue-400" href="/products/new">Add Product</Link>
 
-            <div>
-                <input className="border" type="text" value={text} onChange={(e) => setText(e.target.value)}></input>
-                <button onClick={() => setKeyword(text)}>Search</button>
+            <div className="my-4 flex items-center gap-2">
+                <label htmlFor="search">Search</label>
+                <input id="search" className="w-full max-w-xs rounded border border-gray-400 p-2 focus:outline-none focus:ring-2 focus:ring-brand dark:bg-gray-800" type="text" value={text} onChange={(e) => setText(e.target.value)}></input>
+                <Button color="primary" onClick={() => setKeyword(text)}>Search</Button>
             </div>
 
-            <div className="flex gap-4">
+            <div className="mb-4 flex flex-wrap gap-4">
                 {categories.map((category) => (
-                    <Link key={category} href={`/products/category/${category}`}>{category}</Link>
+                    <Link key={category} className="text-brand hover:underline dark:text-blue-400" href={`/products/category/${category}`}>{category}</Link>
                 ))}
             </div>
 
-            {loading && <p>Loading...</p>}
-            {error && <p>{error}</p>}
+            {loading && <Skeleton></Skeleton>}
+            <ErrorBox errors={error ? [error] : []}></ErrorBox>
             {!loading && !error && products.length === 0 && <p>No products yet</p>}
-            <div className="grid grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {products.map((product) => (
                     <div key={product.id}>
                         <ProductCard product={product}></ProductCard>
-                        <button onClick={() => toggleActive(product.id)}>Toggle Active</button>
-                        <br></br>
-                        <button onClick={() => deleteProduct(product.id)}>Delete</button>
+                        <div className="mt-2 flex gap-2">
+                            <Button color="secondary" onClick={() => toggleActive(product.id)}>Toggle Active</Button>
+                            <Button color="danger" onClick={() => deleteProduct(product.id)}>Delete</Button>
+                        </div>
                     </div>
                 ))}
             </div>

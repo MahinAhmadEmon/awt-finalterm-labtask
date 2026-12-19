@@ -3,6 +3,7 @@
 import axios from "axios";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import ErrorBox from "@/custom_components/ErrorBox";
 import ProductForm, { type FormValues } from "@/custom_components/ProductForm";
 
 export default function NewProduct() {
@@ -31,12 +32,11 @@ export default function NewProduct() {
 
     return (
         <>
-            <h1>Add Product</h1>
-            {errors.map((error) => (
-                <p key={error}>{error}</p>
-            ))}
+            <h1 className="mb-4 text-3xl font-bold">Add Product</h1>
+            <ErrorBox errors={errors}></ErrorBox>
             <ProductForm
                 startValues={{ name: "", description: "", price: "", stock: "", category: "", isActive: true }}
+                errors={errors}
                 onSubmit={createProduct}
             ></ProductForm>
         </>
