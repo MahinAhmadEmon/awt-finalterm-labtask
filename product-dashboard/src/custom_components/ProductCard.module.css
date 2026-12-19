@@ -1,6 +1,15 @@
 .card {
-    border: 1px solid gray;
-    padding: 16px;
+    border: 1px solid var(--card-border);
+    padding: var(--space);
     border-radius: 10px;
-    box-shadow: 0 2px 5px gray;
+    box-shadow: 0 2px 5px var(--card-border);
+    font-size: var(--text-size);
+}
+
+.card h2 {
+    font-size: var(--title-size);
+}
+
+.card a {
+    color: var(--link-color);
 }
