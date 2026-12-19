@@ -5,9 +5,11 @@ export default function Products() {
     return (
         <>
             <h1>Products</h1>
-            {products.map((product) => (
-                <ProductCard key={product.id} product={product}></ProductCard>
-            ))}
+            <div className="grid grid-cols-3 gap-4">
+                {products.map((product) => (
+                    <ProductCard key={product.id} product={product}></ProductCard>
+                ))}
+            </div>
         </>
     )
 }
