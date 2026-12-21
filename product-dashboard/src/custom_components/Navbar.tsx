@@ -11,6 +11,7 @@ const links = [
     { href: "/products", label: "Products" },
     { href: "/about", label: "About" },
     { href: "/help", label: "Help" },
+    { href: "/rendering", label: "Rendering" },
 ];
 
 export default function Navbar() {
